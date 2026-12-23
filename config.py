@@ -28,7 +28,7 @@ def load_config(env=os.environ) -> Config:
         api_id, port = int(env["API_ID"]), int(env.get("PORT") or 8000)
     except ValueError:
         raise ConfigError("API_ID and PORT must be integers") from None
-    url = env.get("DASHBOARD_URL", "https://t.me/OutlawXmusicBot/web").strip()
+    url = env.get("DASHBOARD_URL", "").strip()
     if url and not url.startswith("https://"):
         raise ConfigError("DASHBOARD_URL must start with https://")
     return Config(api_id, env["API_HASH"].strip(), env["BOT_TOKEN"].strip(),

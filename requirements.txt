@@ -5,3 +5,4 @@ pymongo==4.11.3
 pyrogram==2.0.106
 tgcrypto==1.2.5
 cryptography==44.0.2
+cryptg==0.5.0.post0

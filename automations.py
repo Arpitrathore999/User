@@ -5,7 +5,7 @@ SHAYARI = ["Lafz kam hain par ehsaas gehra hai,\nTeri yaadon pe mere dil ka pehr
            "Chai ki pyali aur shaam ka nazara,\nDost saath ho to har pal hai pyara.",
            "Raaste mushkil hain to kya hua,\nHausla saath ho to safar bhi dua.",
            "Muskurahat teri subah si lagti hai,\nBaatein teri dil ko dawa si lagti hain."]
-DAILY_CAP, AFK_GAP, REACT_GAP = 10, 3600, 30
+AFK_GAP, REACT_GAP = 3600, 30
 
 
 def new_state():
@@ -27,8 +27,8 @@ def command(s, name, arg, chat, target, now):
         if word == "add" and rest and not rest.startswith("."):
             s["custom"].append(rest[:500])
             return "Shayari added."
-        if word == "cooldown" and rest.isdigit() and 1 <= int(rest) <= 1440:
-            s["cooldown"] = int(rest) * 60
+        if word == "cooldown" and rest.isdigit() and 0 <= int(rest) <= 1440:
+            s["gap"] = int(rest) * 60
             return f"Cooldown: {rest} minutes."
         if word in ("", "off"):
             if not target:
@@ -86,11 +86,8 @@ def incoming(s, chat, sender, text, private, mentioned, now):
         auto["last"] = now
         return auto["text"], emoji
     rule = s["rules"].get(f"{chat}:{sender}")
-    if rule and not s["paused"] and now - rule["last"] >= s["cooldown"]:
-        day = int(now // 86400)
-        if rule["day"] != day:
-            rule.update(day=day, count=0)
-        if rule["count"] < DAILY_CAP:
-            rule.update(last=now, count=rule["count"] + 1)
-            reply = random.choice(SHAYARI + s["custom"])
+    # every message gets a reply; 1s floor avoids Telegram flood limits
+    if rule and not s["paused"] and now - rule["last"] >= max(s.get("gap", 0), 1):
+        rule["last"] = now
+        reply = random.choice(SHAYARI + s["custom"])
     return reply, emoji

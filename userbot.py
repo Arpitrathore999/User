@@ -78,8 +78,8 @@ class UserbotManager:
                     sender = await replied.get_sender()
                     target = (replied.sender_id, getattr(sender, "first_name", None) or str(replied.sender_id))
                 text = run_command(state, name, arg, event.chat_id, target, time.time())
-                await save()
                 await event.edit(text, parse_mode=None)
+                await save()
 
         @client.on(events.NewMessage(incoming=True))
         async def automate(event):
@@ -92,7 +92,6 @@ class UserbotManager:
                                     event.is_private, event.mentioned, time.time())
             if not (reply or emoji):
                 return
-            await save()
             try:
                 if emoji:
                     await client(SendReactionRequest(peer=await event.get_input_chat(), msg_id=event.id,
@@ -101,6 +100,7 @@ class UserbotManager:
                     await event.reply(reply, parse_mode=None)
             except Exception as exc:
                 log.warning("Automation failed: %s", type(exc).__name__)
+            await save()
 
         old = self.clients.pop(user_id, None)
         if old:
