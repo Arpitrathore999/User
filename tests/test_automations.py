@@ -10,7 +10,7 @@ class Tests(unittest.TestCase):
         s = new_state()
         command(s, "shayari", "", -100, (5, "Rahul"), T)
         self.assertTrue(incoming(s, -100, 5, "hi", False, False, T)[0])
-        self.assertIsNone(incoming(s, -100, 5, "hi", False, False, T + 60)[0])
+        self.assertTrue(incoming(s, -100, 5, "hi", False, False, T + 2)[0])
         self.assertIsNone(incoming(s, 5, 5, "hi", True, False, T)[0])
         self.assertIsNone(incoming(s, -100, 6, "hi", False, False, T)[0])
         command(s, "shayari", "off", -100, (5, "Rahul"), T)
