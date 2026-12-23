@@ -1,0 +1,7 @@
+telethon==1.40.0
+fastapi==0.115.12
+uvicorn==0.34.2
+pymongo==4.11.3
+pyrogram==2.0.106
+tgcrypto==1.2.5
+cryptography==44.0.2
